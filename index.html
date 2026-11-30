@@ -9,8 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Finanças" />
-  <title>Finanças</title>
+  <meta name="apple-mobile-web-app-title" content="FinFlow" />
+  <meta name="application-name" content="FinFlow" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>FinFlow</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,6 +38,20 @@
     .screen { display:none; padding:0 var(--pad); }
     .screen.active { display:block; }
 
+    /* SPLASH (abertura) */
+    #splash { position:fixed; inset:0; z-index:300; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; background:linear-gradient(135deg,#4dabf7 0%,#1971c2 50%,#5f3dc4 100%); transition:opacity .35s ease; }
+    #splash.sai { opacity:0; pointer-events:none; }
+    #splash svg { width:132px; height:132px; overflow:visible; }
+    #splash .linha { stroke-dasharray:520; stroke-dashoffset:520; animation:spDraw .9s cubic-bezier(.65,0,.35,1) .1s forwards; }
+    #splash .area { opacity:0; animation:spFade .6s ease .7s forwards; }
+    #splash .ponto { transform-origin:424px 150px; transform:scale(0); animation:spPop .35s cubic-bezier(.34,1.56,.64,1) .85s forwards; }
+    #splash .marca { font-size:34px; font-weight:700; color:#fff; letter-spacing:-.5px; opacity:0; transform:translateY(8px); animation:spUp .5s ease .55s forwards; }
+    #splash .slogan { font-size:14px; color:rgba(255,255,255,.75); margin-top:-12px; opacity:0; animation:spUp .5s ease .75s forwards; }
+    @keyframes spDraw { to { stroke-dashoffset:0; } }
+    @keyframes spFade { to { opacity:1; } }
+    @keyframes spPop { to { transform:scale(1); } }
+    @keyframes spUp { to { opacity:1; transform:none; } }
+    @media (prefers-reduced-motion: reduce) { #splash * { animation-duration:.01s !important; animation-delay:0s !important; } }
     /* LOCK (Figma: Login — PIN de 6 dígitos) */
     #lock { position:fixed; inset:0; z-index:100; background:var(--c-body); display:flex; flex-direction:column; align-items:center; padding-top:env(safe-area-inset-top); }
     #lock.hidden { display:none; }
@@ -500,6 +517,16 @@
   </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="80 120 360 316"><defs><linearGradient id="spSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path class="area" d="M96 360 C150 360 160 250 214 250 C268 250 262 316 316 316 C370 316 376 170 424 150 L424 420 L96 420 Z" fill="url(#spSh)"/>
+    <path class="linha" d="M96 360 C150 360 160 250 214 250 C268 250 262 316 316 316 C370 316 376 170 424 150" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+    <g class="ponto"><circle cx="424" cy="150" r="30" fill="#fff"/><circle cx="424" cy="150" r="13" fill="#1971c2"/></g>
+  </svg>
+  <div class="marca">FinFlow</div>
+  <div class="slogan">Seu fluxo de caixa, sob controle</div>
+</div>
+<script>setTimeout(function(){var s=document.getElementById('splash');s.classList.add('sai');setTimeout(function(){s.remove();},400);},1700);</script>
 
 <div id="lock">
   <div class="lk-content">
